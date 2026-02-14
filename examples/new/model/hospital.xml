@@ -1,0 +1,73 @@
+<mxfile>
+  <diagram name="Hospital">
+    <mxGraphModel>
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- ==================== CLASSES ==================== -->
+        <mxCell id="2" value="Person" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="300" y="40" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="3" value="Doctor" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="160" y="180" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="4" value="Nurse" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="440" y="180" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="5" value="Patient" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="40" y="320" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="6" value="Appointment" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="260" y="320" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="7" value="Ward" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="500" y="320" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="8" value="Hospital" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="380" y="460" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <mxCell id="9" value="Prescription" style="rounded=0;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="100" y="460" width="120" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- ==================== INHERITANCE ==================== -->
+        <!-- Doctor extends Person -->
+        <mxCell id="10" value="" style="endArrow=block;endFill=0;endSize=16;" edge="1" source="3" target="2" parent="1"/>
+
+        <!-- Nurse extends Person -->
+        <mxCell id="11" value="" style="endArrow=block;endFill=0;endSize=16;" edge="1" source="4" target="2" parent="1"/>
+
+        <!-- ==================== ASSOCIATIONS ==================== -->
+        <!-- Doctor -treats (1..*)-> Patient -->
+        <mxCell id="12" value="treats (1..*)" style="endArrow=open;endFill=1;" edge="1" source="3" target="5" parent="1"/>
+
+        <!-- Doctor -schedules (1..*)-> Appointment -->
+        <mxCell id="13" value="schedules (1..*)" style="endArrow=open;endFill=1;" edge="1" source="3" target="6" parent="1"/>
+
+        <!-- Appointment -involves (1)-> Patient -->
+        <mxCell id="14" value="involves (1)" style="endArrow=open;endFill=1;" edge="1" source="6" target="5" parent="1"/>
+
+        <!-- Nurse -assignedTo (1)-> Ward -->
+        <mxCell id="15" value="assignedTo (1)" style="endArrow=open;endFill=1;" edge="1" source="4" target="7" parent="1"/>
+
+        <!-- Hospital -has (1..*)-> Ward -->
+        <mxCell id="16" value="has (1..*)" style="endArrow=open;endFill=1;" edge="1" source="8" target="7" parent="1"/>
+
+        <!-- Hospital -employs (1..*)-> Doctor -->
+        <mxCell id="17" value="employs (1..*)" style="endArrow=open;endFill=1;" edge="1" source="8" target="3" parent="1"/>
+
+        <!-- Appointment -prescribes (0..1)-> Prescription -->
+        <mxCell id="18" value="prescribes (0..1)" style="endArrow=open;endFill=1;" edge="1" source="6" target="9" parent="1"/>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
